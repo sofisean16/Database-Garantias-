@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Garantías DataBase</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        dark: { bg: '#111827', card: '#1F2937', text: '#F3F4F6', border: '#374151' }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Librerías Externas -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- QR OFFLINE -->
+    <script>
+    var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this.parsedData=[];for(var b=[],d=0,e=this.data.length;e>d;d++){var f=[],g=this.data.charCodeAt(d);g>65536?(f[0]=240|(1835008&g)>>>18,f[1]=128|(258048&g)>>>12,f[2]=128|(4032&g)>>>6,f[3]=128|63&g):g>2048?(f[0]=224|(61440&g)>>>12,f[1]=128|(4032&g)>>>6,f[2]=128|63&g):g>128?(f[0]=192|(1984&g)>>>6,f[1]=128|63&g):f[0]=g,b.push(f)}this.parsedData=function(a){for(var b=[],c=0,d=a.length;d>c;c++){var e=a[c];for(var f=0,g=e.length;g>f;f++)b.push(e[f])}return b}(b),b.length!=this.data.length&&(this.parsedData.length!=this.data.length?this.parsedData.unshift(191):this.parsedData=function(a){for(var b=[],c=0,d=a.length;d>c;c++){var e=a[c];for(var f=0,g=e.length;g>f;f++)b.push(String.fromCharCode(e[f]))}return b}(b)),this.getLength=function(a){return this.parsedData.length},this.write=function(a){for(var b=0,c=this.parsedData.length;c>b;b++)a.put(this.parsedData[b],8)}}function b(a,b){this.typeNumber=a,this.errorCorrectLevel=b,this.modules=null,this.moduleCount=0,this.dataCache=null,this.dataList=[]}function c(a,b){if(void 0==a.height&&(a.height=a.width),void 0==a.colorDark&&(a.colorDark="#000000"),void 0==a.colorLight&&(a.colorLight="#ffffff"),void 0==a.correctLevel&&(a.correctLevel=h.H),this._htOption=a,this._el=b,this._oQRCode=null,this._oDrawing=null,!b)throw"Element is not defined";if(this._el.innerHTML="",this._htOption.useSVG)this._oDrawing=new d(this._el,this._htOption);else try{this._oDrawing=new e(this._el,this._htOption)}catch(f){this._oDrawing=new d(this._el,this._htOption)}this._oQRCode=new b(g.TypeNumber[a.correctLevel][0],a.correctLevel)}var d,e,f={};!function(){var a=function(a,b){this._el=a,this._htOption=b};a.prototype.draw=function(a){var b=this._htOption,c=this._el,d=a.getModuleCount();Math.floor(b.width/d),Math.floor(b.height/d),this.clear();var e=function(a,c){var d=document.createElementNS("http://www.w3.org/2000/svg",a);for(var e in c)c.hasOwnProperty(e)&&d.setAttribute(e,c[e]);return d},f=e("svg",{viewBox:"0 0 "+String(d)+" "+String(d),width:"100%",height:"100%",fill:b.colorLight});f.setAttributeNS("http://www.w3.org/2000/xmlns/","xmlns:xlink","http://www.w3.org/1999/xlink"),c.appendChild(f),f.appendChild(e("rect",{fill:b.colorLight,width:"100%",height:"100%"})),f.appendChild(e("rect",{fill:b.colorDark,width:"1",height:"1",id:"template"}));for(var g=0;d>g;g++)for(var h=0;d>h;h++)if(a.isDark(g,h)){var i=e("use",{x:String(h),y:String(g)});i.setAttributeNS("http://www.w3.org/1999/xlink","href","#template"),f.appendChild(i)}} ,a.prototype.clear=function(){for(;this._el.hasChildNodes();)this._el.removeChild(this._el.lastChild)},d=a}(),function(){var a=function(a,b){this._el=a,this._htOption=b};a.prototype.draw=function(a){function b(a,b){var c=document.createElementNS("http://www.w3.org/2000/svg",a);for(var d in b)b.hasOwnProperty(d)&&c.setAttribute(d,b[d]);return c}var c=this._htOption,d=this._el,e=a.getModuleCount(),f=Math.floor(c.width/e),g=Math.floor(c.height/e);this.clear();var h=b("svg",{viewBox:"0 0 "+String(e)+" "+String(e),width:"100%",height:"100%",fill:c.colorLight});h.setAttributeNS("http://www.w3.org/2000/xmlns/","xmlns:xlink","http://www.w3.org/1999/xlink"),d.appendChild(h),h.appendChild(b("rect",{fill:c.colorDark,width:"1",height:"1",id:"template"}));for(var i=0;e>i;i++)for(var j=0;e>j;j++)if(a.isDark(i,j)){var k=b("use",{x:String(j),y:String(i)});k.setAttributeNS("http://www.w3.org/1999/xlink","href","#template"),h.appendChild(k)}},a.prototype.clear=function(){for(;this._el.hasChildNodes();)this._el.removeChild(this._el.lastChild)},e=a}(),b.prototype.addData=function(b){var c=new a(b);this.dataList.push(c),this.dataCache=null},b.prototype.isDark=function(a,b){if(0>a||this.moduleCount<=a||0>b||this.moduleCount<=b)throw new Error(a+","+b);return this.modules[a][b]},b.prototype.getModuleCount=function(){return this.moduleCount},b.prototype.make=function(){if(this.moduleCount<1){var a=0;for(var b in this.dataList)a+=this.dataList[b].getLength();var c=0;for(var d in g.RS_BLOCK_TABLE[(this.typeNumber-1)*4+this.errorCorrectLevel])c+=g.RS_BLOCK_TABLE[(this.typeNumber-1)*4+this.errorCorrectLevel][d];if(a>c&&(this.typeNumber=Math.floor(a/8)+2),this.typeNumber>40)throw new Error("Too long data")}var e=g.getBestMaskPattern.call(this,this.dataList);this.makeImpl(!1,e)},b.prototype.makeImpl=function(a,c){this.moduleCount=4*this.typeNumber+17,this.modules=new Array(this.moduleCount);for(var d=0;d<this.moduleCount;d++){this.modules[d]=new Array(this.moduleCount);for(var e=0;e<this.moduleCount;e++)this.modules[d][e]=null}this.setupPositionProbePattern(0,0),this.setupPositionProbePattern(this.moduleCount-7,0),this.setupPositionProbePattern(0,this.moduleCount-7),this.setupPositionAdjustPattern(),this.setupTimingPattern(),this.setupTypeInfo(a,c),this.typeNumber>=7&&this.setupTypeNumber(a),null==this.dataCache&&(this.dataCache=b.createData(this.typeNumber,this.errorCorrectLevel,this.dataList)),this.mapData(this.dataCache,c)},b.prototype.setupPositionProbePattern=function(a,b){for(var c=-1;7>=c;c++)if(!(-1>=a+c||this.moduleCount<=a+c))for(var d=-1;7>=d;d++)-1>=b+d||this.moduleCount<=b+d||(this.modules[a+c][b+d]=c>=0&&6>=c&&(0==d||6==d)||d>=0&&6>=d&&(0==c||6==c)||c>=2&&4>=c&&d>=2&&4>=d?!0:!1)},b.prototype.setupPositionAdjustPattern=function(){for(var a=g.getPatternPosition(this.typeNumber),b=0;b<a.length;b++)for(var c=0;c<a.length;c++){var d=a[b],e=a[c];if(null==this.modules[d][e])for(var f=-2;2>=f;f++)for(var h=-2;2>=h;h++)this.modules[d+f][e+h]=-2==f||2==f||-2==h||2==h||0==f&&0==h?!0:!1}},b.prototype.setupTimingPattern=function(){for(var a=8;a<this.moduleCount-8;a++)null==this.modules[a][6]&&(this.modules[a][6]=0==a%2),null==this.modules[6][a]&&(this.modules[6][a]=0==a%2)},b.prototype.setupTypeInfo=function(a,b){for(var c=this.errorCorrectLevel<<3|b,d=g.getBCHTypeInfo(c),e=0;15>e;e++){var f=!a&&1>e^1&d>>e;6>e?this.modules[e][8]=f:8>e?this.modules[e+1][8]=f:this.modules[this.moduleCount-15+e][8]=f;var f=!a&&1>e^1&d>>e;8>e?this.modules[8][this.moduleCount-e-1]=f:9>e?this.modules[8][15-e-1+1]=f:this.modules[8][15-e-1]=f}this.modules[this.moduleCount-8][8]=!a,this.modules[8][this.moduleCount-8]=!0},b.prototype.setupTypeNumber=function(a){for(var b=g.getBCHTypeNumber(this.typeNumber),c=0;18>c;c++){var d=!a&&1&b>>c;this.modules[Math.floor(c/3)][c%3+this.moduleCount-11]=d,this.modules[c%3+this.moduleCount-11][Math.floor(c/3)]=d}},b.createData=function(a,b,c){for(var d=g.RS_BLOCK_TABLE[(a-1)*4+b],e=[],h=0;h<c.length;h++){var i=c[h];e.push(i.mode),e.push(i.getLength());for(var j=0;j<i.getLength();j++)e.push(i.data.charCodeAt(j))}if(e.length>d[0]*8)throw new Error("code length overflow. ("+e.length+">"+d[0]*8+")");for(e.length+4<=d[0]*8&&e.push(0),e.length+4<=d[0]*8&&e.push(0);e.length%8!=0;)e.push(0);for(;;){if(e.length>=d[0]*8)break;e.push(236),e.length>=d[0]*8||e.push(17)}return b.createBytes(e,d)},b.createBytes=function(a,b){for(var c=0,d=0,e=0,f=new Array(b.length),h=new Array(b.length),i=0;i<b.length;i++){var j=b[i].dataCount,k=b[i].totalCount-j;d=Math.max(d,j),e=Math.max(e,k),f[i]=new Array(j);for(var l=0;j>l;l++)f[i][l]=255&a[l+c];c+=j;var m=g.getErrorCorrectPolynomial(k),n=new g.Polynomial(f[i],m.getLength()-1),o=n.mod(m);h[i]=new Array(m.getLength()-1);for(var l=0;l<h[i].length;l++){var p=l+o.getLength()-h[i].length;h[i][l]=p>=0?o.get(p):0}}for(var q=0,l=0;l<b.length;l++)q+=b[l].totalCount;for(var r=new Array(q),s=0,l=0;d>l;l++)for(var i=0;i<b.length;i++)l<f[i].length&&(r[s++]=f[i][l]);for(var l=0;e>l;l++)for(var i=0;i<b.length;i++)l<h[i].length&&(r[s++]=h[i][l]);return r},b.prototype.mapData=function(a,b){for(var c=-1,d=this.moduleCount-1,e=7,f=0,g=this.moduleCount-1;g>0;g-=2)for(6==g&&g--;;){for(var h=0;2>h;h++)if(null==this.modules[d][g-h]){var i=!1;f<a.length&&(i=1&a[f]>>>e),g.getMask(b,d,g-h)&&(i=!i),this.modules[d][g-h]=i,e--, -1==e&&(f++,e=7)}if(d+=c,0>d||this.moduleCount<=d){d-=c,c=-c;break}}},c.CorrectLevel={L:1,M:0,Q:3,H:2},c.MODE_NUMBER=1,c.MODE_ALPHA_NUM=2,c.MODE_8BIT_BYTE=4,c.MODE_KANJI=8,c.prototype.clear=function(){this._oDrawing.clear()},c.prototype.makeCode=function(a){this._oQRCode.addData(a),this._oQRCode.make(),this._el.title=a,this._oDrawing.draw(this._oQRCode)},c.prototype.makeImage=function(){"function"==typeof this._oDrawing.makeImage&&(!this._htOption.useSVG||f.allowTaint)&&this._oDrawing.makeImage()};var g={};g.RS_BLOCK_TABLE=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[2,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],g.getBCHTypeInfo=function(a){for(var b=a<<10;g.getBCHDigit(b)-g.getBCHDigit(1335)>=0;)b^=1335<<g.getBCHDigit(b)-g.getBCHDigit(1335);return(a<<10|b)^21522},g.getBCHTypeNumber=function(a){for(var b=a<<12;g.getBCHDigit(b)-g.getBCHDigit(7973)>=0;)b^=7973<<g.getBCHDigit(b)-g.getBCHDigit(7973);return a<<12|b},g.getBCHDigit=function(a){for(var b=0;0!=a;)b++,a>>>=1;return b},g.getPatternPosition=function(a){return g.PATTERN_POSITION_TABLE[a-1]},g.getMask=function(a,b,c){switch(a){case 0:return 0==(b+c)%2;case 1:return 0==b%2;case 2:return 0==c%3;case 3:return 0==(b+c)%3;case 4:return 0==(Math.floor(b/2)+Math.floor(c/3))%2;case 5:return 0==b*c%2+b*c%3;case 6:return 0==(b*c%2+b*c%3)%2;case 7:return 0==(b*c%3+(b+c)%2)%2;default:throw new Error("bad maskPattern:"+a)}},g.getErrorCorrectPolynomial=function(a){for(var b=new g.Polynomial([1],0),c=0;a>c;c++)b=b.multiply(new g.Polynomial([1,g.gexp(c)],0));return b},g.getLengthInBits=function(a,b){if(10>b)switch(a){case c.MODE_NUMBER:return 10;case c.MODE_ALPHA_NUM:return 9;case c.MODE_8BIT_BYTE:return 8;case c.MODE_KANJI:return 8;default:throw new Error("mode:"+a)}else if(27>b)switch(a){case c.MODE_NUMBER:return 12;case c.MODE_ALPHA_NUM:return 11;case c.MODE_8BIT_BYTE:return 16;case c.MODE_KANJI:return 10;default:throw new Error("mode:"+a)}else{if(!(41>b))throw new Error("type:"+b);switch(a){case c.MODE_NUMBER:return 14;case c.MODE_ALPHA_NUM:return 13;case c.MODE_8BIT_BYTE:return 16;case c.MODE_KANJI:return 12;default:throw new Error("mode:"+a)}}},g.getLostPoint=function(a){for(var b=a.getModuleCount(),c=0,d=0;b>d;d++)for(var e=0;b>e;e++){for(var f=0,g=a.isDark(d,e),h=-1;1>=h;h++)if(!(0>d+h||b<=d+h))for(var i=-1;1>=i;i++)0>e+i||b<=e+i||(0!=h||0!=i)&&g==a.isDark(d+h,e+i)&&f++;f>5&&(c+=3+f-5)}for(var d=0;b-1>d;d++)for(var e=0;b-1>e;e++){var j=0;a.isDark(d,e)&&j++,a.isDark(d+1,e)&&j++,a.isDark(d,e+1)&&j++,a.isDark(d+1,e+1)&&j++,(0==j||4==j)&&(c+=3)}for(var d=0;b>d;d++)for(var e=0;b-6>e;e++)a.isDark(d,e)&&!a.isDark(d,e+1)&&a.isDark(d,e+2)&&a.isDark(d,e+3)&&a.isDark(d,e+4)&&!a.isDark(d,e+5)&&a.isDark(d,e+6)&&(c+=40);for(var e=0;b>e;e++)for(var d=0;b-6>d;d++)a.isDark(d,e)&&!a.isDark(d+1,e)&&a.isDark(d+2,e)&&a.isDark(d+3,e)&&a.isDark(d+4,e)&&!a.isDark(d+5,e)&&a.isDark(d+6,e)&&(c+=40);for(var k=0,e=0;b>e;e++)for(var d=0;b>d;d++)a.isDark(d,e)&&k++;var l=Math.abs(100*k/b/b-50)/5;return c+=10*l},g.PATTERN_POSITION_TABLE=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],g.gexp=function(a){for(;0>a;)a+=255;for(;a>=256;)a-=255;return g.EXP_TABLE[a]},g.glog=function(a){if(1>a)throw new Error("glog("+a+")");return g.LOG_TABLE[a]},g.EXP_TABLE=new Array(256),g.LOG_TABLE=new Array(256),function(){for(var a=0;8>a;a++)g.EXP_TABLE[a]=1<<a;for(var a=8;256>a;a++)g.EXP_TABLE[a]=g.EXP_TABLE[a-4]^g.EXP_TABLE[a-5]^g.EXP_TABLE[a-6]^g.EXP_TABLE[a-8];for(var a=0;255>a;a++)g.LOG_TABLE[g.EXP_TABLE[a]]=a}(),g.Polynomial=function(a,b){if(void 0==a.length)throw new Error(a.length+"/"+b);for(var c=0;c<a.length&&0==a[c];)c++;this.num=new Array(a.length-c+b);for(var d=0;d<a.length-c;d++)this.num[d]=a[d+c]},g.Polynomial.prototype={get:function(a){return this.num[a]},getLength:function(){return this.num.length},multiply:function(a){for(var b=new Array(this.getLength()+a.getLength()-1),c=0;c<this.getLength();c++)for(var d=0;d<a.getLength();d++)b[c+d]^=g.gexp(g.glog(this.get(c))+g.glog(a.get(d)));return new g.Polynomial(b,0)},mod:function(a){if(this.getLength()-a.getLength()<0)return this;for(var b=g.glog(this.get(0))-g.glog(a.get(0)),c=new Array(this.getLength()),d=0;d<this.getLength();d++)c[d]=this.get(d);for(var d=0;d<a.getLength();d++)c[d]^=g.gexp(g.glog(a.get(d))+b);return new g.Polynomial(c,0).mod(a)}},c.createQRCode=function(a,b){var d=new c(b,document.getElementById(a));return d.makeCode(b.text),d},QRCode=c}();
+    </script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+        body { font-family: 'Roboto', sans-serif; -webkit-tap-highlight-color: transparent; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .slide-up { animation: slideUp 0.3s ease-out; }
+        @keyframes slideUp { from { transform: translateY(100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .fade-in { animation: fadeIn 0.2s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        .expired-card { border-left: 4px solid #EF4444; background-color: #FEF2F2; }
+        .html-dark .expired-card { background-color: #451a1a; border-left-color: #EF4444; }
+        .warning-card { border-left: 4px solid #F59E0B; background-color: #FFFBEB; }
+        .html-dark .warning-card { background-color: #422d10; border-left-color: #F59E0B; }
+        .active-card { border-left: 4px solid #10B981; background-color: white; }
+        .html-dark .active-card { background-color: #1F2937; border-left-color: #10B981; }
+
+        @media print {
+            body * { visibility: hidden; }
+            #detailModal, #detailModal * { visibility: visible; }
+            #detailModal { position: absolute; left: 0; top: 0; width: 100%; height: auto; background: white !important; color: black !important; z-index: 9999; display: block !important; }
+            #ticketArea { padding: 0; margin: 0; width: 100%; box-shadow: none; overflow: visible; }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 dark:bg-dark-bg text-gray-800 dark:text-dark-text h-screen flex flex-col overflow-hidden transition-colors duration-200">
+
+    <!-- HEADER -->
+    <header class="bg-blue-800 dark:bg-gray-900 text-white shadow-md z-20 flex-none pb-2 pt-safe-top transition-colors duration-200">
+        <div class="px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <button onclick="toggleTheme()" class="text-blue-200 hover:text-white transition">
+                    <i id="themeIcon" class="fas fa-moon"></i>
+                </button>
+                <div>
+                    <h1 class="text-lg font-bold tracking-wide">Garantías DataBase</h1>
+                    <p class="text-xs text-blue-200" id="totalRecords">Cargando...</p>
+                </div>
+            </div>
+            <div class="flex space-x-3">
+                <button onclick="openTrashModal()" class="relative bg-gray-700/50 hover:bg-gray-600 text-white w-9 h-9 rounded-full flex items-center justify-center border border-gray-500/50">
+                    <i class="fas fa-trash-alt text-sm"></i>
+                    <span id="trashCount" class="absolute -top-1 -right-1 bg-red-500 text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center hidden">0</span>
+                </button>
+                <button onclick="document.getElementById('fileInput').click()" class="bg-blue-700/50 hover:bg-blue-600 text-white w-9 h-9 rounded-full flex items-center justify-center border border-blue-400/50">
+                    <i class="fas fa-file-upload text-sm"></i>
+                </button>
+                <button onclick="exportData()" class="relative bg-emerald-600 hover:bg-emerald-500 text-white w-9 h-9 rounded-full flex items-center justify-center shadow-lg border border-emerald-400/50">
+                    <i class="fas fa-file-download text-sm"></i>
+                    <span id="backupAlert" class="absolute top-0 right-0 -mt-1 -mr-1 flex h-3 w-3 hidden">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-3 w-3 bg-red-500 border border-white"></span>
+                    </span>
+                </button>
+            </div>
+            <input type="file" id="fileInput" accept=".csv" class="hidden" onchange="importData(this)">
+        </div>
+        <div class="px-4 pb-2">
+            <div class="relative">
+                <i class="fas fa-search absolute left-3 top-2.5 text-blue-300 text-sm"></i>
+                <input type="text" id="searchInput" onkeyup="filterList()" placeholder="Buscar..." 
+                    class="w-full bg-blue-900/50 text-white placeholder-blue-300 rounded-lg pl-9 pr-4 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-blue-400 border border-blue-700/50 dark:bg-gray-800 dark:border-gray-700 transition-colors">
+            </div>
+        </div>
+        <div class="px-4 pb-1 pt-1 flex space-x-2 overflow-x-auto hide-scrollbar text-xs font-medium">
+            <button onclick="setFilter('all')" id="btn-all" class="px-3 py-1.5 rounded-full transition shadow-sm whitespace-nowrap bg-white text-blue-800 dark:bg-gray-800 dark:text-gray-200">Todas</button>
+            <button onclick="setFilter('warning')" id="btn-warning" class="px-3 py-1.5 rounded-full transition whitespace-nowrap bg-blue-700 text-blue-100 dark:bg-gray-700 dark:text-gray-300">Por Vencer</button>
+            <button onclick="setFilter('active')" id="btn-active" class="px-3 py-1.5 rounded-full transition whitespace-nowrap bg-blue-700 text-blue-100 dark:bg-gray-700 dark:text-gray-300">Vigentes</button>
+            <button onclick="setFilter('expired')" id="btn-expired" class="px-3 py-1.5 rounded-full transition whitespace-nowrap bg-blue-700 text-blue-100 dark:bg-gray-700 dark:text-gray-300">Expiradas</button>
+        </div>
+    </header>
+
+    <!-- LISTA PRINCIPAL -->
+    <main class="flex-grow overflow-y-auto hide-scrollbar p-3 pb-24 relative" id="mainContainer">
+        <div id="emptyState" class="hidden flex flex-col items-center justify-center h-64 text-gray-400 dark:text-gray-500 mt-4">
+            <i class="fas fa-filter text-4xl mb-3 text-gray-300 dark:text-gray-600"></i>
+            <p class="text-sm font-medium">No hay registros aquí</p>
+        </div>
+        <div id="cardList" class="grid grid-cols-1 gap-2"></div>
+    </main>
+
+    <!-- FAB AÑADIR -->
+    <button onclick="openFormModal()" class="absolute bottom-6 right-5 bg-blue-600 hover:bg-blue-700 dark:bg-blue-700 dark:hover:bg-blue-600 active:bg-blue-800 text-white w-12 h-12 rounded-full shadow-lg flex items-center justify-center text-xl z-30 transition-transform hover:scale-105 active:scale-95">
+        <i class="fas fa-plus"></i>
+    </button>
+
+    <!-- MODAL 1: FORMULARIO -->
+    <div id="formModal" class="fixed inset-0 bg-black bg-opacity-60 z-40 hidden flex items-end sm:items-center justify-center backdrop-blur-sm transition-opacity">
+        <div class="bg-white dark:bg-dark-card w-full sm:w-96 h-[90%] sm:h-auto rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col slide-up pb-safe-bottom transition-colors">
+            <div class="flex justify-between items-center p-4 border-b dark:border-gray-700 bg-gray-50 dark:bg-gray-800 rounded-t-2xl">
+                <h2 id="formTitle" class="text-lg font-bold text-gray-800 dark:text-white"><i class="fas fa-car text-blue-600 dark:text-blue-400 mr-2"></i>Nuevo Ingreso</h2>
+                <button onclick="closeFormModal()" class="text-gray-400 hover:text-gray-800 dark:hover:text-white w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-200 dark:hover:bg-gray-700"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="p-5 overflow-y-auto flex-grow">
+                <form id="addForm" onsubmit="saveWarranty(event)" class="space-y-3">
+                    <div><label class="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase">Fecha Inicio</label><input type="date" id="date" required class="w-full bg-gray-50 dark:bg-gray-700 dark:text-white border dark:border-gray-600 rounded-lg p-2.5 outline-none focus:border-blue-500"></div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div><label class="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase">Matrícula</label><input type="text" id="plate" placeholder="ABC-123" class="w-full bg-gray-50 dark:bg-gray-700 dark:text-white border dark:border-gray-600 rounded-lg p-2.5 uppercase font-mono outline-none focus:border-blue-500"></div>
+                        <div><label class="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase">Duración</label><select id="months" class="w-full bg-gray-50 dark:bg-gray-700 dark:text-white border dark:border-gray-600 rounded-lg p-2.5 outline-none focus:border-blue-500"><option value="3" selected>3 Meses</option><option value="6">6 Meses</option><option value="12">1 Año</option><option value="24">2 Años</option></select></div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-3">
+                        <div class="col-span-2"><label class="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase">Modelo</label><input type="text" id="model" placeholder="Ej: Corolla" class="w-full bg-gray-50 dark:bg-gray-700 dark:text-white border dark:border-gray-600 rounded-lg p-2.5 outline-none focus:border-blue-500"></div>
+                        <div><label class="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase">Color</label><input type="text" id="color" placeholder="Rojo" class="w-full bg-gray-50 dark:bg-gray-700 dark:text-white border dark:border-gray-600 rounded-lg p-2.5 outline-none focus:border-blue-500"></div>
+                    </div>
+                    <div><label class="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase">Cliente</label><input type="text" id="name" placeholder="Nombre completo" required class="w-full bg-gray-50 dark:bg-gray-700 dark:text-white border dark:border-gray-600 rounded-lg p-2.5 outline-none focus:border-blue-500"></div>
+                    <div><label class="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase">DNI / Contacto</label><input type="tel" id="dni" placeholder="Teléfono" required class="w-full bg-gray-50 dark:bg-gray-700 dark:text-white border dark:border-gray-600 rounded-lg p-2.5 outline-none focus:border-blue-500"></div>
+                    <div><label class="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase">Servicio</label><textarea id="service" rows="2" placeholder="Detalles del trabajo..." required class="w-full bg-gray-50 dark:bg-gray-700 dark:text-white border dark:border-gray-600 rounded-lg p-2.5 outline-none focus:border-blue-500"></textarea></div>
+                    <div class="pt-2">
+                        <button type="submit" class="w-full bg-blue-700 hover:bg-blue-800 text-white font-bold py-3.5 rounded-xl shadow-md flex justify-center items-center"><i class="fas fa-save mr-2"></i> Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: DETALLE Y TICKET (Estilo V14 Restaurado + Botones Funcionales) -->
+    <div id="detailModal" class="fixed inset-0 bg-black bg-opacity-70 z-50 hidden flex items-center justify-center backdrop-blur-sm p-4 transition-opacity">
+        <div class="bg-white dark:bg-dark-card w-full max-w-sm rounded-2xl shadow-2xl overflow-hidden slide-up flex flex-col max-h-[90vh]">
+            
+            <!-- Zona del Ticket (Diseño Limpio V14) -->
+            <div id="ticketArea" class="p-6 bg-white overflow-y-auto relative text-gray-800">
+                <div class="text-center border-b pb-4 mb-4 border-dashed border-gray-300">
+                    <h2 class="text-xl font-black text-gray-800 uppercase tracking-widest">TICKET GARANTÍA</h2>
+                    <p class="text-xs text-gray-500 mt-1">Comprobante de Servicio</p>
+                </div>
+                
+                <div class="space-y-4 text-sm">
+                    <div class="flex justify-between">
+                        <span class="text-gray-500">Fecha Servicio:</span>
+                        <span class="font-bold text-gray-800" id="detailDate"></span>
+                    </div>
+                    
+                    <div class="bg-gray-50 p-3 rounded-lg border border-gray-100">
+                        <div class="text-xs text-gray-400 uppercase mb-1">Vehículo</div>
+                        <div class="flex justify-between items-end">
+                            <span class="font-bold text-lg text-gray-800" id="detailPlate"></span>
+                            <span class="text-gray-600 text-right text-xs" id="detailCar"></span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <span class="block text-gray-500 text-xs uppercase">Cliente</span>
+                        <span class="block font-bold text-gray-800" id="detailName"></span>
+                        <span class="block text-gray-500 text-xs" id="detailDni"></span>
+                    </div>
+
+                    <div>
+                        <span class="block text-gray-500 text-xs uppercase">Servicio Realizado</span>
+                        <p class="text-gray-700 leading-relaxed border-l-2 border-blue-200 pl-2 mt-1" id="detailService"></p>
+                    </div>
+
+                    <div class="border-t border-dashed border-gray-300 pt-4 mt-2">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="text-gray-500">Vencimiento:</span>
+                            <span class="font-bold text-red-600 text-lg" id="detailExpires"></span>
+                        </div>
+                        <div class="text-center mt-2 mb-2">
+                            <span id="detailStatusBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-gray-200"></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Footer con Código de Barras y QR -->
+                <div class="mt-4 pt-4 border-t border-gray-100">
+                    <!-- Código de Barras (CSS Puro) -->
+                    <div class="w-full h-8 mb-1 flex justify-center overflow-hidden opacity-80" id="barcodeContainer"></div>
+                    
+                    <div class="flex justify-between items-end mt-2">
+                        <div class="text-[10px] text-gray-400 pb-1">
+                            <p>Conserve este documento.</p>
+                            <p class="mt-0.5">Garantías DataBase</p>
+                        </div>
+                        <div id="qrcode" class="bg-white p-1"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botones de Acción -->
+            <div class="bg-gray-50 dark:bg-gray-800 p-4 border-t dark:border-gray-700 flex space-x-2 no-print">
+                <button onclick="closeDetailModal()" class="flex-1 py-3 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-white font-bold rounded-xl shadow-sm text-sm">Cerrar</button>
+                <button onclick="editCurrentItem()" class="flex-1 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-md flex items-center justify-center">
+                    <i class="fas fa-edit mr-2"></i> Editar
+                </button>
+                <button onclick="downloadPDF()" class="flex-1 py-3 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl shadow-md flex items-center justify-center active:bg-red-700 transition">
+                    <i class="fas fa-file-pdf mr-2"></i> PDF
+                </button>
+                <button onclick="requestDeleteFromDetail()" class="w-12 py-3 bg-red-50 dark:bg-gray-700 text-red-400 dark:text-red-400 rounded-xl flex items-center justify-center border border-red-100 dark:border-gray-600 hover:text-red-600">
+                    <i class="fas fa-trash-alt"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL BORRADO -->
+    <div id="deleteModal" class="fixed inset-0 bg-black bg-opacity-70 z-[60] hidden flex items-center justify-center backdrop-blur-sm p-4">
+        <div class="bg-white dark:bg-dark-card w-full max-w-sm rounded-2xl shadow-2xl p-6 text-center">
+            <div class="w-14 h-14 bg-red-100 dark:bg-red-900/30 text-red-500 rounded-full flex items-center justify-center mx-auto mb-3">
+                <i class="fas fa-trash-alt text-xl"></i>
+            </div>
+            <h3 class="text-lg font-bold text-gray-800 dark:text-white mb-2">¿Eliminar permanentemente?</h3>
+            <div class="flex space-x-3 mt-4">
+                <button onclick="closeDeleteModal()" class="flex-1 py-2 px-4 bg-gray-100 text-gray-700 font-bold rounded-lg">Cancelar</button>
+                <button onclick="confirmDelete()" class="flex-1 py-2 px-4 bg-red-600 text-white font-bold rounded-lg">Eliminar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALES AUXILIARES (Papelera, etc.) -->
+    <div id="trashModal" class="fixed inset-0 bg-black bg-opacity-70 z-50 hidden flex items-center justify-center backdrop-blur-sm p-4"><div class="bg-white dark:bg-dark-card w-full max-w-sm rounded-2xl shadow-2xl overflow-hidden slide-up flex flex-col max-h-[80vh]"><div class="p-4 border-b dark:border-gray-700 bg-gray-50 dark:bg-gray-800 flex justify-between items-center"><h3 class="font-bold text-gray-800 dark:text-white"><i class="fas fa-trash-alt mr-2 text-gray-500"></i>Papelera</h3><button onclick="closeTrashModal()" class="text-gray-400 hover:text-gray-800 dark:hover:text-white"><i class="fas fa-times"></i></button></div><div id="trashList" class="p-4 overflow-y-auto space-y-2 flex-grow bg-gray-100 dark:bg-dark-bg"></div><div class="p-3 bg-gray-50 dark:bg-gray-800 text-xs text-center text-gray-400">Autolimpieza en 30 días.</div></div></div>
+    <div id="softDeleteModal" class="fixed inset-0 bg-black bg-opacity-70 z-[60] hidden flex items-center justify-center backdrop-blur-sm p-4"><div class="bg-white dark:bg-dark-card w-full max-w-sm rounded-2xl shadow-2xl p-6 text-center"><h3 class="text-lg font-bold text-gray-800 dark:text-white mb-2">¿Mover a papelera?</h3><div class="flex space-x-3 mt-4"><button onclick="closeSoftDeleteModal()" class="flex-1 py-2 bg-gray-100 dark:bg-gray-700 rounded-lg">Cancelar</button><button onclick="confirmSoftDelete()" class="flex-1 py-2 bg-yellow-500 text-white font-bold rounded-lg">Mover</button></div></div></div>
+    <div id="restoreModal" class="fixed inset-0 bg-black bg-opacity-70 z-[70] hidden flex items-center justify-center backdrop-blur-sm p-4"><div class="bg-white dark:bg-dark-card w-full max-w-sm rounded-2xl shadow-2xl p-6 text-center"><h3 class="text-lg font-bold text-gray-800 dark:text-white mb-2">¿Restaurar?</h3><div class="flex space-x-3 mt-4"><button onclick="closeRestoreModal()" class="flex-1 py-2 bg-gray-100 dark:bg-gray-700 rounded-lg">Cancelar</button><button onclick="confirmRestore()" class="flex-1 py-2 bg-green-600 text-white font-bold rounded-lg">Si</button></div></div></div>
+    <div id="hardDeleteModal" class="fixed inset-0 bg-black bg-opacity-70 z-[70] hidden flex items-center justify-center backdrop-blur-sm p-4"><div class="bg-white dark:bg-dark-card w-full max-w-sm rounded-2xl shadow-2xl p-6 text-center"><h3 class="text-lg font-bold text-gray-800 dark:text-white mb-2">¿Borrar para siempre?</h3><div class="flex space-x-3 mt-4"><button onclick="closeHardDeleteModal()" class="flex-1 py-2 bg-gray-100 dark:bg-gray-700 rounded-lg">No</button><button onclick="confirmHardDelete()" class="flex-1 py-2 bg-red-600 text-white font-bold rounded-lg">Si, borrar</button></div></div></div>
+    <div id="toast" class="fixed top-20 left-1/2 transform -translate-x-1/2 bg-gray-800 dark:bg-gray-200 text-white dark:text-gray-900 px-6 py-2 rounded-full shadow-2xl opacity-0 transition-opacity pointer-events-none z-[80] text-xs font-bold flex items-center whitespace-nowrap"><i class="fas fa-check mr-2"></i><span>Mensaje</span></div>
+
+    <script>
+        let currentFilter = 'all'; let idToDelete = null; let currentDetailId = null; let idToProcess = null; let editingId = null;
+
+        document.addEventListener('DOMContentLoaded', () => { document.getElementById('date').valueAsDate = new Date(); loadTheme(); setFilter('all'); checkBackupStatus(); cleanupOldTrash(); });
+
+        function getStore() { return JSON.parse(localStorage.getItem('myBusinessDB_v2')) || []; }
+        function setStore(data) { localStorage.setItem('myBusinessDB_v2', JSON.stringify(data)); renderList(); updateTrashCount(); }
+
+        // --- BARCODE GENERATOR ---
+        function generateBarcode() {
+            const container = document.getElementById('barcodeContainer');
+            container.innerHTML = '';
+            for(let i=0; i<35; i++) {
+                const bar = document.createElement('div');
+                bar.style.height = '100%';
+                bar.style.width = Math.random() > 0.5 ? '3px' : '1px';
+                bar.style.backgroundColor = 'black';
+                bar.style.marginLeft = Math.random() > 0.5 ? '2px' : '1px';
+                container.appendChild(bar);
+            }
+        }
+
+        // --- EDICIÓN ---
+        function editCurrentItem() {
+            if(!currentDetailId) return;
+            const item = getStore().find(i => i.id === currentDetailId);
+            if(item) {
+                editingId = item.id;
+                document.getElementById('date').value = item.created; document.getElementById('plate').value = item.plate; document.getElementById('months').value = item.months; document.getElementById('model').value = item.model; document.getElementById('color').value = item.color; document.getElementById('name').value = item.name; document.getElementById('dni').value = item.dni; document.getElementById('service').value = item.service;
+                document.getElementById('formTitle').innerHTML = '<i class="fas fa-edit text-blue-600 dark:text-blue-400 mr-2"></i>Editar Garantía';
+                closeDetailModal(); openFormModal();
+            }
+        }
+
+        function saveWarranty(e) {
+            e.preventDefault();
+            const months = parseInt(document.getElementById('months').value);
+            const startDateParts = document.getElementById('date').value.split('-');
+            const startDate = new Date(startDateParts[0], startDateParts[1] - 1, startDateParts[2]);
+            const expDate = new Date(startDate);
+            expDate.setMonth(startDate.getMonth() + months);
+            const data = getStore();
+
+            if (editingId) {
+                const index = data.findIndex(i => i.id === editingId);
+                if (index !== -1) {
+                    data[index] = { ...data[index], created: document.getElementById('date').value, plate: document.getElementById('plate').value.toUpperCase().trim(), model: document.getElementById('model').value.trim(), color: document.getElementById('color').value.trim(), name: document.getElementById('name').value.trim(), dni: document.getElementById('dni').value.trim(), service: document.getElementById('service').value.trim(), months: months, expires: expDate.toISOString().split('T')[0] };
+                    showToast("Actualizado");
+                }
+            } else {
+                const newItem = { id: Date.now(), created: document.getElementById('date').value, plate: document.getElementById('plate').value.toUpperCase().trim(), model: document.getElementById('model').value.trim(), color: document.getElementById('color').value.trim(), name: document.getElementById('name').value.trim(), dni: document.getElementById('dni').value.trim(), service: document.getElementById('service').value.trim(), months: months, expires: expDate.toISOString().split('T')[0] };
+                data.unshift(newItem); showToast("Guardado");
+            }
+            setStore(data); closeFormModal(); e.target.reset(); document.getElementById('date').valueAsDate = new Date(); editingId = null; document.getElementById('formTitle').innerHTML = '<i class="fas fa-car text-blue-600 dark:text-blue-400 mr-2"></i>Nuevo Ingreso';
+        }
+
+        // --- TICKET ---
+        function openDetail(id) {
+            const item = getStore().find(i => i.id === id); if (!item) return;
+            currentDetailId = id;
+            document.getElementById('detailDate').innerText = formatDate(item.created);
+            document.getElementById('detailPlate').innerText = item.plate || '---';
+            document.getElementById('detailCar').innerText = `${item.model || ''} ${item.color || ''}`;
+            document.getElementById('detailName').innerText = item.name;
+            document.getElementById('detailDni').innerText = item.dni;
+            document.getElementById('detailService').innerText = item.service;
+            document.getElementById('detailExpires').innerText = formatDate(item.expires);
+
+            const today = new Date(); today.setHours(0,0,0,0);
+            const parts = item.expires.split('-');
+            const expDate = new Date(parts[0], parts[1]-1, parts[2]);
+            const diffDays = Math.ceil((expDate - today)/(1000*60*60*24));
+            const isWarning = diffDays >= 0 && diffDays <= 30;
+            const badge = document.getElementById('detailStatusBadge');
+            
+            if (diffDays < 0) { badge.innerText = "CADUCADA"; badge.className = "inline-block px-3 py-1 border-2 border-red-600 text-red-600 text-xs font-bold uppercase tracking-widest rounded"; } 
+            else if (isWarning) { badge.innerText = "POR VENCER"; badge.className = "inline-block px-3 py-1 border-2 border-yellow-600 text-yellow-600 text-xs font-bold uppercase tracking-widest rounded"; } 
+            else { badge.innerText = "VIGENTE"; badge.className = "inline-block px-3 py-1 border-2 border-green-600 text-green-600 text-xs font-bold uppercase tracking-widest rounded"; }
+            
+            generateBarcode();
+            document.getElementById('detailModal').classList.remove('hidden');
+            setTimeout(() => {
+                const qrContainer = document.getElementById('qrcode');
+                if (qrContainer && typeof QRCode !== 'undefined') {
+                    qrContainer.innerHTML = '';
+                    try { new QRCode(qrContainer, { text: `Garantía\nPlaca: ${item.plate}\nVence: ${formatDate(item.expires)}\nCliente: ${item.name}`, width: 56, height: 56, colorDark : "#000000", colorLight : "#ffffff", correctLevel : QRCode.CorrectLevel.L }); } catch (e) {}
+                }
+            }, 100);
+        }
+
+        // --- RESTO DE FUNCIONES (Minimizadas para espacio) ---
+        function loadTheme() { const theme = localStorage.getItem('theme'); if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) { document.documentElement.classList.add('dark'); document.documentElement.classList.remove('light'); document.getElementById('themeIcon').className = 'fas fa-sun'; } else { document.documentElement.classList.remove('dark'); document.documentElement.classList.add('light'); document.getElementById('themeIcon').className = 'fas fa-moon'; } }
+        function toggleTheme() { const html = document.documentElement; if (html.classList.contains('dark')) { html.classList.remove('dark'); html.classList.add('light'); localStorage.setItem('theme', 'light'); document.getElementById('themeIcon').className = 'fas fa-moon'; } else { html.classList.add('dark'); html.classList.remove('light'); localStorage.setItem('theme', 'dark'); document.getElementById('themeIcon').className = 'fas fa-sun'; } }
+        function checkBackupStatus() { const lastBackup = localStorage.getItem('lastBackupDate'); const alertDot = document.getElementById('backupAlert'); if (!lastBackup) { alertDot.classList.remove('hidden'); return; } const daysSince = (Date.now() - parseInt(lastBackup)) / (1000 * 60 * 60 * 24); if (daysSince >= 7) alertDot.classList.remove('hidden'); else alertDot.classList.add('hidden'); }
+        function closeDetailModal() { document.getElementById('detailModal').classList.add('hidden'); currentDetailId = null; }
+        function downloadPDF() { if (typeof html2pdf !== 'undefined') { const element = document.getElementById('ticketArea'); const plate = document.getElementById('detailPlate').innerText; const opt = { margin: 0, filename: `Ticket_${plate}.pdf`, image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2 }, jsPDF: { unit: 'mm', format: 'a6', orientation: 'portrait' } }; showToast("Generando PDF..."); html2pdf().set(opt).from(element).save(); } else { showToast("Guardar como PDF al imprimir"); setTimeout(() => window.print(), 1000); } }
+        function requestDeleteFromDetail() { if (currentDetailId) askToTrash(currentDetailId); }
+        function cleanupOldTrash() { const data = getStore(); const now = Date.now(); const cleanData = data.filter(item => !item.deletedAt || (now - item.deletedAt < 30*24*60*60*1000)); if (data.length !== cleanData.length) setStore(cleanData); updateTrashCount(); }
+        function updateTrashCount() { const count = getStore().filter(i => i.deletedAt).length; const badge = document.getElementById('trashCount'); badge.innerText = count; if(count > 0) badge.classList.remove('hidden'); else badge.classList.add('hidden'); }
+        function askToTrash(id) { idToProcess = id; document.getElementById('softDeleteModal').classList.remove('hidden'); }
+        function closeSoftDeleteModal() { document.getElementById('softDeleteModal').classList.add('hidden'); idToProcess = null; }
+        function confirmSoftDelete() { if (idToProcess !== null) { const data = getStore(); const item = data.find(i => i.id === idToProcess); if (item) { item.deletedAt = Date.now(); setStore(data); if (idToProcess === currentDetailId) closeDetailModal(); showToast("Movido a papelera"); } } closeSoftDeleteModal(); }
+        function askToRestore(id) { idToProcess = id; document.getElementById('restoreModal').classList.remove('hidden'); }
+        function closeRestoreModal() { document.getElementById('restoreModal').classList.add('hidden'); idToProcess = null; }
+        function confirmRestore() { if (idToProcess !== null) { const data = getStore(); const item = data.find(i => i.id === idToProcess); if (item) { delete item.deletedAt; setStore(data); renderTrashList(); showToast("Restaurado"); } } closeRestoreModal(); }
+        function askToHardDelete(id) { idToProcess = id; document.getElementById('hardDeleteModal').classList.remove('hidden'); }
+        function closeHardDeleteModal() { document.getElementById('hardDeleteModal').classList.add('hidden'); idToProcess = null; }
+        function confirmHardDelete() { if (idToProcess !== null) { const data = getStore().filter(i => i.id !== idToProcess); setStore(data); renderTrashList(); showToast("Borrado permanentemente", "error"); } closeHardDeleteModal(); }
+        function openTrashModal() { document.getElementById('trashModal').classList.remove('hidden'); renderTrashList(); }
+        function closeTrashModal() { document.getElementById('trashModal').classList.add('hidden'); }
+        function renderTrashList() { const container = document.getElementById('trashList'); const data = getStore().filter(i => i.deletedAt); container.innerHTML = ''; if (data.length === 0) { container.innerHTML = '<div class="text-center text-gray-400 py-4">Vacío</div>'; return; } data.forEach(item => { const el = document.createElement('div'); el.className = "bg-white dark:bg-gray-700 p-3 rounded-lg shadow flex justify-between items-center"; el.innerHTML = `<div class="opacity-50"><div class="font-bold text-gray-800 dark:text-gray-200 text-sm">${item.plate}</div><div class="text-xs text-gray-500 dark:text-gray-400">${item.name}</div></div><div class="flex space-x-2"><button onclick="askToRestore(${item.id})" class="p-2 bg-green-100 text-green-600 rounded hover:bg-green-200"><i class="fas fa-undo"></i></button><button onclick="askToHardDelete(${item.id})" class="p-2 bg-red-100 text-red-600 rounded hover:bg-red-200"><i class="fas fa-times"></i></button></div>`; container.appendChild(el); }); }
+        function openFormModal() { editingId = null; document.getElementById('formTitle').innerHTML = '<i class="fas fa-car text-blue-600 dark:text-blue-400 mr-2"></i>Nuevo Ingreso'; document.getElementById('addForm').reset(); document.getElementById('date').valueAsDate = new Date(); document.getElementById('formModal').classList.remove('hidden'); }
+        function closeFormModal() { document.getElementById('formModal').classList.add('hidden'); }
+        function setFilter(filter) { currentFilter = filter; const filters = ['all', 'warning', 'active', 'expired']; const styles = { all: 'bg-white dark:bg-gray-600 text-blue-800 dark:text-white shadow-md border-transparent', warning: 'bg-yellow-100 dark:bg-yellow-900/40 text-yellow-800 dark:text-yellow-200 border-yellow-300 dark:border-yellow-700 shadow-md', active: 'bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-200 border-green-300 dark:border-green-700 shadow-md', expired: 'bg-red-100 dark:bg-red-900/40 text-red-800 dark:text-red-200 border-red-300 dark:border-red-700 shadow-md' }; const defaultStyle = 'bg-blue-700 text-blue-100 border-transparent hover:bg-blue-600 dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-gray-700'; filters.forEach(f => { const btn = document.getElementById(`btn-${f}`); if(btn) btn.className = 'px-3 py-1.5 rounded-full transition whitespace-nowrap border ' + (f === filter ? styles[f] : defaultStyle); }); renderList(); }
+        function filterList() { renderList(); }
+        function renderList() { const data = getStore(); const container = document.getElementById('cardList'); const search = document.getElementById('searchInput').value.toLowerCase(); const today = new Date(); today.setHours(0,0,0,0); container.innerHTML = ''; let activeData = data.filter(item => !item.deletedAt); let filtered = activeData.filter(item => (item.name && item.name.toLowerCase().includes(search)) || (item.plate && item.plate.toLowerCase().includes(search)) || (item.model && item.model.toLowerCase().includes(search)) || (item.dni && item.dni.toLowerCase().includes(search))); filtered = filtered.filter(item => { const parts = item.expires.split('-'); const expDate = new Date(parts[0], parts[1]-1, parts[2]); const diffDays = Math.ceil((expDate - today)/(1000*60*60*24)); if (currentFilter === 'all') return true; if (currentFilter === 'expired') return diffDays < 0; if (currentFilter === 'active') return diffDays >= 0; if (currentFilter === 'warning') return diffDays >= 0 && diffDays <= 30; return true; }); document.getElementById('totalRecords').innerText = `${filtered.length} Registros`; if (filtered.length === 0) { document.getElementById('emptyState').classList.remove('hidden'); return; } document.getElementById('emptyState').classList.add('hidden'); filtered.forEach(item => { const parts = item.expires.split('-'); const expDate = new Date(parts[0], parts[1]-1, parts[2]); const diffDays = Math.ceil((expDate - today)/(1000*60*60*24)); const isExpired = diffDays < 0; const isWarning = !isExpired && diffDays <= 30; let cardClass = 'active-card'; let statusDot = 'bg-green-500'; if (isExpired) { cardClass = 'expired-card'; statusDot = 'bg-red-500'; } else if (isWarning) { cardClass = 'warning-card'; statusDot = 'bg-yellow-500'; } let statusText = isExpired ? `Venció hace ${Math.abs(diffDays)}d` : (diffDays === 0 ? `¡Vence HOY!` : `Quedan ${diffDays}d`); let statusLabel = isExpired ? 'CADUCÓ' : (isWarning ? 'POR VENCER' : 'OK'); const card = document.createElement('div'); card.className = `p-3 rounded-lg shadow-sm border border-gray-100 dark:border-gray-700 flex justify-between items-center relative fade-in cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700 transition active:scale-[0.98] ${cardClass}`; card.onclick = () => openDetail(item.id); card.innerHTML = `<div class="flex-grow min-w-0 pr-2"><div class="flex items-center space-x-2"><span class="font-mono font-bold bg-gray-100 dark:bg-gray-800 px-1.5 rounded text-sm text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-600 truncate max-w-[80px]">${item.plate || '---'}</span><h3 class="font-bold text-gray-800 dark:text-white text-sm truncate">${item.name}</h3></div><div class="text-xs text-gray-500 dark:text-gray-400 mt-1 truncate">${item.model || ''} <span class="mx-1">•</span> ${formatDate(item.expires)}</div></div><div class="text-right flex-shrink-0"><div class="flex items-center justify-end space-x-1 mb-1"><div class="w-2 h-2 rounded-full ${statusDot}"></div><span class="text-xs font-bold ${isExpired ? 'text-red-600 dark:text-red-400' : (isWarning ? 'text-yellow-600 dark:text-yellow-400' : 'text-green-600 dark:text-green-400')}">${statusLabel}</span></div><div class="text-[10px] text-gray-400 font-medium">${statusText}</div></div>`; container.appendChild(card); }); updateTrashCount(); }
+        function formatDate(d) { if(!d) return '--'; const p = d.split('-'); return `${p[2]}/${p[1]}/${p[0]}`; }
+        function showToast(m, type) { const t = document.getElementById('toast'); const icon = t.querySelector('i'); icon.className = type === 'error' ? 'fas fa-trash-alt mr-2' : 'fas fa-check-circle mr-2'; t.querySelector('span').innerText = m; t.classList.remove('opacity-0'); setTimeout(() => t.classList.add('opacity-0'), 2500); }
+        function exportData() { const data = getStore(); if (data.length === 0) { showToast("Vacío", "error"); return; } let csv = "ID,Fecha,Cliente,DNI,Placa,Modelo,Color,Servicio,Meses,Vence,Borrado\n"; data.forEach(i => { const deleted = i.deletedAt ? new Date(i.deletedAt).toISOString() : ''; const safeName = `"${i.name.replace(/"/g, '""')}"`; const safeService = `"${i.service.replace(/"/g, '""')}"`; csv += `${i.id},${i.created},${safeName},${i.dni},${i.plate},${i.model},${i.color},${safeService},${i.months},${i.expires},${deleted}\n`; }); const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' }); const link = document.createElement("a"); link.href = URL.createObjectURL(blob); link.download = `DataBase_${new Date().toISOString().slice(0,10)}.csv`; document.body.appendChild(link); link.click(); document.body.removeChild(link); localStorage.setItem('lastBackupDate', Date.now()); checkBackupStatus(); showToast("Backup guardado"); }
+        function importData(input) { const file = input.files[0]; if (!file) return; const reader = new FileReader(); reader.onload = function(e) { try { const lines = e.target.result.split('\n'); const importedData = []; for (let i = 1; i < lines.length; i++) { const line = lines[i].trim(); if (!line) continue; const parts = []; let inQuotes = false, current = ''; for (let char of line) { if (char === '"') { inQuotes = !inQuotes; continue; } if (char === ',' && !inQuotes) { parts.push(current); current = ''; } else { current += char; } } parts.push(current); if (parts.length >= 7) { const isNewFormat = parts.length >= 10; let deletedAt = null; if (parts.length > 10 && parts[10]) deletedAt = new Date(parts[10]).getTime(); importedData.push({ id: Number(parts[0]) || Date.now() + Math.random(), created: parts[1], name: parts[2], dni: parts[3], plate: parts[4], model: isNewFormat ? parts[5] : '', color: isNewFormat ? parts[6] : '', service: isNewFormat ? parts[7] : parts[5], months: Number(isNewFormat ? parts[8] : parts[6]), expires: isNewFormat ? parts[9] : parts[7], deletedAt: deletedAt }); } } if (importedData.length > 0) { if (confirm(`¿Importar ${importedData.length} registros?`)) { setStore([...importedData, ...getStore()]); showToast("Importado con éxito"); } } } catch (err) { showToast("Error archivo", "error"); } input.value = ''; }; reader.readAsText(file); }
+    </script>
+</body>
+</html>
